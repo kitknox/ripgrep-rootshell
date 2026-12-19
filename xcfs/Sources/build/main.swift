@@ -242,7 +242,7 @@ func createFrameworkBundle(
             <key>CFBundlePackageType</key>
             <string>FMWK</string>
             <key>CFBundleShortVersionString</key>
-            <string>0.1.2</string>
+            <string>0.1.3</string>
             <key>CFBundleSupportedPlatforms</key>
             <array>
                 <string>\(platform.supportedPlatformKey)</string>
