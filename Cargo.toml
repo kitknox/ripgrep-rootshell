@@ -15,5 +15,7 @@ libc = "0.2"
 overflow-checks = false
 lto = "thin"
 panic = "unwind"
-strip = "symbols"
+# Cargo's post-link strip can leave the Mach-O string pool only 4-byte
+# aligned. Preserve the Apple linker's alignment for 64-bit consumers.
+strip = "none"
 opt-level = "s"

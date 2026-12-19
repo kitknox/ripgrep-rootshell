@@ -14,8 +14,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "ripgrep_ios",
-            url: "https://github.com/kitknox/ripgrep-rootshell/releases/download/v0.1.1/ripgrep_ios.xcframework.zip",
-            checksum: "75222efddef5612f3473af0fd9073dc03b0f8a12ba9b4344247aff1b9a2f86fb"
+            url: "https://github.com/kitknox/ripgrep-rootshell/releases/download/v0.1.2/ripgrep_ios.xcframework.zip",
+            checksum: "da87e879fbb5f04c5087d7107e9325292f28c833de5384e0f63441115f293d2a"
         ),
     ]
 )

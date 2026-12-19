@@ -242,7 +242,7 @@ func createFrameworkBundle(
             <key>CFBundlePackageType</key>
             <string>FMWK</string>
             <key>CFBundleShortVersionString</key>
-            <string>0.1.0</string>
+            <string>0.1.2</string>
             <key>CFBundleSupportedPlatforms</key>
             <array>
                 <string>\(platform.supportedPlatformKey)</string>
@@ -397,6 +397,23 @@ guard !frameworkPaths.isEmpty else {
 // Create XCFramework
 print("Creating XCFramework...")
 try createXCFramework(name: frameworkName, frameworkPaths: frameworkPaths, outputDir: buildDir)
+
+// Link a consumer of the packaged slices. A successful cargo build and
+// symbol inspection alone don't catch malformed Mach-O load commands.
+let probe = buildDir + "/link-test.c"
+try write(content: """
+    extern int rg_main(int, char **);
+    int main(int argc, char **argv) { return rg_main(argc, argv); }
+    """, atPath: probe)
+for platform in platforms {
+    let slice = buildDir + "/" + frameworkName + ".xcframework/" + platform.iosSystemSlice
+    for target in platform.rustTargets {
+        let arch = target.hasPrefix("x86_64") ? "x86_64" : "arm64"
+        let flags = platform.minVersionFlag.replacingOccurrences(of: "{arch}", with: arch)
+        print("Checking consumer link for \(target)...")
+        try sh("xcrun --sdk \(platform.sdk) clang -arch \(arch) \(flags) \(probe) -F\(slice) -framework \(frameworkName) -o \(buildDir)/link-test-\(target)")
+    }
+}
 
 // Generate checksums
 print("Generating checksums...")
