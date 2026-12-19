@@ -27,9 +27,12 @@ asset URLs, so consumers do not need a GitHub token or `.netrc` configuration.
 ## Building a release
 
 The build expects sibling checkouts named `ripgrep` and `ios_system` under the
-same parent directory. Build ios_system first, then run from this repository:
+same parent directory. Build ios_system v0.1.5 first. For a fresh upstream
+ripgrep source tree at revision `4519153e5e461527f4bca45b042fff45c4ec6fb9`,
+apply the embedded library and session environment patch before building:
 
 ```sh
+git -C ../ripgrep apply "$PWD/embedded-ripgrep.patch"
 swift run --package-path xcfs build
 ```
 
